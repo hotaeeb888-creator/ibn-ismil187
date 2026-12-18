@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15654b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مصحف رحمة المسلمية" />
+  <title>المصحف الشريف — رحمة بنت سعيد مبارك المسلمية</title>
+
+  <link id="dynamicManifest" rel="manifest" href="#" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2315654b'/%3E%3Crect x='44' y='44' width='424' height='424' rx='84' fill='none' stroke='%23e8d9c8' stroke-width='8' opacity='0.55'/%3E%3Cpath d='M256 128c-38-26-88-32-136-20v232c48-12 98-6 136 20 38-26 88-32 136-20V108c-48-12-98-6-136 20z' fill='%23fffdf9'/%3E%3Cline x1='256' y1='128' x2='256' y2='360' stroke='%2315654b' stroke-width='6'/%3E%3Ctext x='256' y='432' text-anchor='middle' font-family='sans-serif' font-size='54' font-weight='bold' fill='%23fffdf9'%3E%D9%82%D8%B1%D8%A2%D9%86%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2315654b'/%3E%3Crect x='44' y='44' width='424' height='424' rx='84' fill='none' stroke='%23e8d9c8' stroke-width='8' opacity='0.55'/%3E%3Cpath d='M256 128c-38-26-88-32-136-20v232c48-12 98-6 136 20 38-26 88-32 136-20V108c-48-12-98-6-136 20z' fill='%23fffdf9'/%3E%3Cline x1='256' y1='128' x2='256' y2='360' stroke='%2315654b' stroke-width='6'/%3E%3Ctext x='256' y='432' text-anchor='middle' font-family='sans-serif' font-size='54' font-weight='bold' fill='%23fffdf9'%3E%D9%82%D8%B1%D8%A2%D9%86%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #efeae0;
+      --text: #1f2421;
+      --muted: #5c635d;
+      --accent: #1b6b52;
+      --accent-soft: #e3f0eb;
+      --border: #dfd8c8;
+      --font-size: 28px;
+    }
+
+    [data-theme="rawda"] {
+      --bg: #f2f7f4;
+      --surface: #ffffff;
+      --surface-alt: #e4f0e9;
+      --accent: #15654b;
+      --accent-soft: #d9eee4;
+      --border: #cde0d5;
+    }
+
+    [data-theme="fajr"] {
+      --bg: #faf5ef;
+      --surface: #fffcf8;
+      --surface-alt: #f4ebe0;
+      --accent: #9a5b25;
+      --accent-soft: #faece0;
+      --border: #e8d9c8;
+    }
+
+    [data-theme="sidra"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #e8edf4;
+      --accent: #254e7a;
+      --accent-soft: #e0eaf5;
+      --border: #cfd9e6;
+    }
+
+    [data-theme="lulu"] {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-alt: #efece6;
+      --accent: #5e4b7a;
+      --accent-soft: #ece6f5;
+      --border: #ddd6e6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 16px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select {
+      font-family: "Cairo", sans-serif;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    button.primary, button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-whatsapp {
+      background: #1ea952;
+      color: #fff;
+      border-color: #1ea952;
+      font-weight: 600;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .dua-box {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 10px;
+      font-family: "Amiri", serif;
+      font-size: 1.35rem;
+      line-height: 2.1;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bookmark-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .install-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .install-box h4 {
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    .install-box ol {
+      margin: 0 0 12px;
+      padding-right: 20px;
+    }
+
+    .juz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .juz-btn.done {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .surah-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mushaf-text {
+      font-family: "Amiri", serif;
+      font-size: var(--font-size);
+      line-height: 2.4;
+      text-align: justify;
+    }
+
+    .ayah {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .ayah:hover, .ayah.playing {
+      background: var(--accent-soft);
+    }
+
+    .ayah.playing {
+      outline: 1px solid var(--accent);
+    }
+
+    .ayah.bookmarked {
+      border-bottom: 2px solid var(--accent);
+      background: rgba(21, 101, 75, 0.08);
+    }
+
+    .ayah-num {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.75em;
+      margin: 0 4px;
+    }
+
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .adhkar-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .adhkar-card.completed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .adhkar-text {
+      font-family: "Amiri", serif;
+      font-size: 1.35rem;
+      line-height: 2.05;
+      margin-bottom: 10px;
+    }
+
+    .adhkar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 10px 36px;
+    }
+
+    .hidden { display: none; }
+
+    @media print {
+      header, .controls, nav.tabs, .player-bar, .bookmark-bar, .install-box, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body data-theme="rawda">
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>المصحف الشريف — رحمة بنت سعيد مبارك المسلمية</h1>
+          <p>صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية — إعداد وإهداء: جمعه البلوشي</p>
+        </div>
+        <div class="controls">
+          <select id="themeSelect" aria-label="اختيار التصميم">
+            <option value="rawda">تصميم: روضة</option>
+            <option value="fajr">تصميم: نور الفجر</option>
+            <option value="sidra">تصميم: سِدرة</option>
+            <option value="lulu">تصميم: لؤلؤ</option>
+          </select>
+          <button type="button" id="fontDec" title="تصغير الخط">أ−</button>
+          <button type="button" id="fontInc" title="تكبير الخط">أ+</button>
+          <button type="button" id="whatsappBtn" class="btn-whatsapp" title="إرسال عبر واتساب">إرسال إلى واتساب</button>
+          <button type="button" id="savePhoneBtn" class="primary" title="حفظ في جوال">حفظ في جوال</button>
+          <button type="button" onclick="window.print()">طباعة / حفظ</button>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button type="button" class="tab-btn active" data-tab="ihdaa">إهداء ودعاء</button>
+        <button type="button" class="tab-btn" data-tab="mushaf">المصحف</button>
+        <button type="button" class="tab-btn" data-tab="adhkar">أذكار الصباح</button>
+        <button type="button" class="tab-btn" data-tab="adhkar-evening">أذكار المساء</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="installGuideBox" class="install-box hidden no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h4>حفظ المصحف في جوال لتسهيل القراءة</h4>
+        <button type="button" id="closeInstallGuideBtn">إغلاق</button>
+      </div>
+      <p id="installStatusText" style="margin:6px 0 10px; color:var(--muted);">
+        أضف الصفحة إلى الشاشة الرئيسية للوصول السريع إلى المصحف والختمات والأذكار:
+      </p>
+      <ol>
+        <li><strong>آيفون (Safari):</strong> اضغط زر المشاركة (المربع والسهم للأعلى)، ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم <strong>«إضافة»</strong>.</li>
+        <li><strong>أندرويد (Chrome):</strong> اضغط قائمة النقاط الثلاث (⋮)، ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.</li>
+      </ol>
+      <div class="controls">
+        <button type="button" id="copyLinkBtn" class="primary">نسخ رابط المصحف</button>
+        <button type="button" id="nativeShareBtn">مشاركة / فتح في المتصفح</button>
+        <span id="copyFeedback" style="color:var(--accent); font-weight:600;"></span>
+      </div>
+    </div>
+
+    <section id="tab-ihdaa" class="card">
+      <h2>صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية</h2>
+      <p>
+        هذا العمل صدقة جارية عن روح المرحومة بإذن الله: <strong>رحمة بنت سعيد مبارك المسلمية</strong>،
+        إعداد وإهداء: <strong>جمعه البلوشي</strong>، رحمها الله وأسكنها فسيح جناته.
+        فمن قرأ أو انتفع فلا ينسَها من صالح دعائه.
+      </p>
+
+      <h3>دعاءٌ لها</h3>
+      <div class="dua-box">
+        اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا، وَعَافِهَا وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا،
+        وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهَا مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ،
+        وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا، وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا، وَأَدْخِلْهَا الْجَنَّةَ، وَأَعِذْهَا مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.
+        اللَّهُمَّ اجْعَلِ الْقُرْآنَ شَفِيعًا لَهَا يَوْمَ تَلْقَاكَ، وَنُورًا لَهَا فِي قَبْرِهَا، وَأَنِيسًا لَهَا فِي وَحْدَتِهَا.
+      </div>
+
+      <h3 style="margin-top:20px;">ختماتٌ تُهدى لها</h3>
+      <p>اضغط على كل جزء تقرؤه لها، وعند إتمام الأجزاء الثلاثين تُسجَّل ختمة مهداة من جمعه البلوشي.</p>
+      <p><strong>الختمات المسجّلة:</strong> <span id="khatmahCount">0</span> | <strong>الأجزاء المحددة:</strong> <span id="juzDoneCount">0</span> / 30</p>
+
+      <div id="juzGrid" class="juz-grid no-print"></div>
+
+      <div class="controls no-print">
+        <button type="button" id="completeKhatmahBtn" class="primary">أتممتُ ختمة لها</button>
+        <button type="button" id="resetJuzBtn">تصفير الأجزاء</button>
+      </div>
+
+      <div id="khatmahMsg" class="status-note hidden" role="status" aria-live="polite"></div>
+
+      <p style="margin-top:16px; color: var(--muted);">
+        قال رسول الله ﷺ: «إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له». رواه مسلم
+      </p>
+    </section>
+
+    <section id="tab-mushaf" class="card hidden">
+      <div class="surah-header">
+        <div>
+          <h2 id="surahTitle" style="margin:0;">سورة الفاتحة</h2>
+          <small style="color:var(--muted);">صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية — إعداد وإهداء: جمعه البلوشي — اضغط على أي آية للاستماع وحفظ موضعك</small>
+        </div>
+        <div class="controls">
+          <button type="button" id="prevSurahBtn">→ السورة السابقة</button>
+          <select id="surahSelect" aria-label="اختيار السورة"></select>
+          <button type="button" id="nextSurahBtn">السورة التالية ←</button>
+        </div>
+      </div>
+
+      <div id="bookmarkBar" class="bookmark-bar hidden no-print">
+        <span id="bookmarkText">آخر موضع محفوظ: —</span>
+        <div class="controls">
+          <button type="button" id="resumeBookmarkBtn" class="primary">متابعة القراءة</button>
+          <button type="button" id="clearBookmarkBtn">مسح العلامة</button>
+        </div>
+      </div>
+
+      <div class="player-bar">
+        <button type="button" id="playSurahBtn" class="primary">▶ استماع للسورة</button>
+        <button type="button" id="stopAudioBtn">⏹ إيقاف</button>
+        <label>
+          السرعة:
+          <select id="speedSelect">
+            <option value="0.8">هادئة جدًا</option>
+            <option value="1" selected>عادية</option>
+            <option value="1.25">أسرع قليلًا</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="repeatAyahChk" /> تكرار الآية
+        </label>
+        <span id="audioStatus" style="color:var(--muted); font-size:0.9rem;"></span>
+      </div>
+
+      <div id="mushafContent" class="mushaf-text">جاري تحميل السورة...</div>
+    </section>
+
+    <section id="tab-adhkar" class="card hidden">
+      <div class="surah-header">
+        <div>
+          <h2 style="margin:0;">أذكار الصباح</h2>
+          <small style="color:var(--muted);">اضغط على بطاقة الذكر للعدّ — صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية — إعداد وإهداء: جمعه البلوشي</small>
+        </div>
+        <button type="button" id="resetAdhkarBtn">ابدأ من جديد</button>
+      </div>
+      <div id="adhkarDoneBanner" class="dua-box hidden" style="margin-bottom:14px;">
+        أتممت أذكار الصباح، تقبّل الله منك وجعلها في ميزان حسنات المرحومة بإذن الله رحمة بنت سعيد مبارك المسلمية.
+      </div>
+      <div id="adhkarList"></div>
+    </section>
+
+    <section id="tab-adhkar-evening" class="card hidden">
+      <div class="surah-header">
+        <div>
+          <h2 style="margin:0;">أذكار المساء</h2>
+          <small style="color:var(--muted);">اضغط على بطاقة الذكر للعدّ — صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية — إعداد وإهداء: جمعه البلوشي</small>
+        </div>
+        <button type="button" id="resetEveningAdhkarBtn">ابدأ من جديد</button>
+      </div>
+      <div id="eveningAdhkarDoneBanner" class="dua-box hidden" style="margin-bottom:14px;">
+        أتممت أذكار المساء، تقبّل الله منك وجعلها في ميزان حسنات المرحومة بإذن الله رحمة بنت سعيد مبارك المسلمية.
+      </div>
+      <div id="eveningAdhkarList"></div>
+    </section>
+  </main>
+
+  <footer>
+    صدقة جارية عن روح المرحومة بإذن الله: <strong>رحمة بنت سعيد مبارك المسلمية</strong> — إعداد وإهداء: <strong>جمعه البلوشي</strong> — فمن قرأ فلا ينسَها من الدعاء.
+  </footer>
+
+  <audio id="quranAudio"></audio>
+
+  <script>
+    const SURAHS = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const ADHKAR_MORNING = [
+      { id: "m1", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1 },
+      { id: "m2", text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", count: 1 },
+      { id: "m3", text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", count: 1 },
+      { id: "m4", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100 },
+      { id: "m5", text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", count: 100 },
+      { id: "m6", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", count: 10 }
+    ];
+
+    const ADHKAR_EVENING = [
+      { id: "e1", text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1 },
+      { id: "e2", text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.", count: 1 },
+      { id: "e3", text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3 },
+      { id: "e4", text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+      { id: "e5", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100 },
+      { id: "e6", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", count: 10 }
+    ];
+
+    const STORAGE_KEYS = {
+      theme: "rahma_theme_v1",
+      fontSize: "rahma_font_v1",
+      juz: "rahma_juz_v1",
+      khatmah: "rahma_khatmah_v1",
+      adhkarMorning: "rahma_adhkar_morning_v1",
+      adhkarEvening: "rahma_adhkar_evening_v1",
+      bookmark: "rahma_bookmark_v1"
+    };
+
+    const memoryStorage = {};
+
+    function storageGet(key, fallback = null) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : (key in memoryStorage ? memoryStorage[key] : fallback);
+      } catch (_) {
+        return key in memoryStorage ? memoryStorage[key] : fallback;
+      }
+    }
+
+    function storageSet(key, value) {
+      memoryStorage[key] = String(value);
+      try {
+        window.localStorage.setItem(key, String(value));
+      } catch (_) {}
+    }
+
+    function storageRemove(key) {
+      delete memoryStorage[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
+    let currentSurah = 1;
+    let currentAyahs = [];
+    let isPlayingSurah = false;
+    let activeAyahIndex = -1;
+    let hasAutoResumedOnce = false;
+    let deferredInstallPrompt = null;
+
+    const audioEl = document.getElementById("quranAudio");
+    const surahSelect = document.getElementById("surahSelect");
+    const mushafContent = document.getElementById("mushafContent");
+    const surahTitle = document.getElementById("surahTitle");
+    const audioStatus = document.getElementById("audioStatus");
+
+    function readBookmark() {
+      try {
+        const raw = JSON.parse(storageGet(STORAGE_KEYS.bookmark, "null"));
+        if (!raw || typeof raw !== "object") return null;
+        const surah = parseInt(raw.surah, 10);
+        const ayah = parseInt(raw.ayah, 10);
+        if (surah >= 1 && surah <= 114 && ayah >= 1) {
+          return { surah, ayah };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveBookmark(surah, ayah) {
+      storageSet(STORAGE_KEYS.bookmark, JSON.stringify({ surah, ayah }));
+      renderBookmarkBar();
+      highlightBookmarkedAyah();
+    }
+
+    function renderBookmarkBar() {
+      const bar = document.getElementById("bookmarkBar");
+      const textEl = document.getElementById("bookmarkText");
+      const bm = readBookmark();
+      if (!bm) {
+        bar.classList.add("hidden");
+        return;
+      }
+      textEl.textContent = `آخر موضع محفوظ: سورة ${SURAHS[bm.surah - 1]} — الآية ${bm.ayah}`;
+      bar.classList.remove("hidden");
+    }
+
+    function highlightBookmarkedAyah() {
+      const bm = readBookmark();
+      mushafContent.querySelectorAll(".ayah").forEach((el) => {
+        const idx = parseInt(el.dataset.idx, 10);
+        const ayahNum = currentAyahs[idx]?.numberInSurah;
+        const isMatch = Boolean(bm && bm.surah === currentSurah && bm.ayah === ayahNum);
+        el.classList.toggle("bookmarked", isMatch);
+      });
+    }
+
+    function scrollToAyah(ayahNumber) {
+      const target = [...mushafContent.querySelectorAll(".ayah")].find((el) => {
+        const idx = parseInt(el.dataset.idx, 10);
+        return currentAyahs[idx]?.numberInSurah === ayahNumber;
+      });
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function initPwaHelpers() {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2315654b'/%3E%3Ctext x='256' y='295' text-anchor='middle' font-family='sans-serif' font-size='130' font-weight='bold' fill='%23fffdf9'%3E%D9%82%D8%B1%D8%A2%D9%86%3C/text%3E%3C/svg%3E";
+        const manifest = {
+          name: "المصحف الشريف — رحمة بنت سعيد مبارك المسلمية",
+          short_name: "مصحف رحمة",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#f2f7f4",
+          theme_color: "#15654b",
+          dir: "rtl",
+          lang: "ar",
+          icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.getElementById("dynamicManifest");
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        const swCode = `
+          const CACHE_NAME = 'rahma-mushaf-v1';
+          self.addEventListener('install', (e) => {
+            e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+            self.skipWaiting();
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (_) {}
+      }
+    }
+
+    function initThemeAndFont() {
+      const savedTheme = storageGet(STORAGE_KEYS.theme, "rawda");
+      document.body.dataset.theme = savedTheme;
+      document.getElementById("themeSelect").value = savedTheme;
+
+      const savedFont = parseInt(storageGet(STORAGE_KEYS.fontSize, "28"), 10);
+      document.documentElement.style.setProperty("--font-size", (Number.isFinite(savedFont) ? savedFont : 28) + "px");
+    }
+
+    function initTabs() {
+      const tabSections = {
+        ihdaa: "tab-ihdaa",
+        mushaf: "tab-mushaf",
+        adhkar: "tab-adhkar",
+        "adhkar-evening": "tab-adhkar-evening"
+      };
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          Object.entries(tabSections).forEach(([key, sectionId]) => {
+            document.getElementById(sectionId).classList.toggle("hidden", key !== tab);
+          });
+          if (tab === "mushaf") {
+            renderBookmarkBar();
+            if (!hasAutoResumedOnce) {
+              hasAutoResumedOnce = true;
+              const bm = readBookmark();
+              loadSurah(bm ? bm.surah : currentSurah, bm ? bm.ayah : null);
+            } else if (!currentAyahs.length) {
+              loadSurah(currentSurah);
+            }
+          }
+        });
+      });
+    }
+
+    function initJuz() {
+      const juzGrid = document.getElementById("juzGrid");
+      const khatmahEl = document.getElementById("khatmahCount");
+      const juzDoneEl = document.getElementById("juzDoneCount");
+      const completeBtn = document.getElementById("completeKhatmahBtn");
+      const resetBtn = document.getElementById("resetJuzBtn");
+      const msgEl = document.getElementById("khatmahMsg");
+
+      if (!juzGrid || !khatmahEl || !juzDoneEl) return;
+
+      function showMessage(text) {
+        if (!msgEl) return;
+        msgEl.textContent = text;
+        msgEl.classList.remove("hidden");
+      }
+
+      function readJuzSet() {
+        try {
+          const raw = JSON.parse(storageGet(STORAGE_KEYS.juz, "[]"));
+          return new Set(Array.isArray(raw) ? raw.map(Number).filter((n) => n >= 1 && n <= 30) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function readKhatmah() {
+        const n = parseInt(storageGet(STORAGE_KEYS.khatmah, "0"), 10);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+
+      function renderJuz() {
+        const doneSet = readJuzSet();
+        const khatmahCount = readKhatmah();
+
+        khatmahEl.textContent = String(khatmahCount);
+        juzDoneEl.textContent = String(doneSet.size);
+
+        const fragment = document.createDocumentFragment();
+        for (let i = 1; i <= 30; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "juz-btn" + (doneSet.has(i) ? " done" : "");
+          btn.textContent = "الجزء " + i;
+          btn.setAttribute("aria-pressed", doneSet.has(i) ? "true" : "false");
+
+          btn.addEventListener("click", () => {
+            const current = readJuzSet();
+            if (current.has(i)) current.delete(i);
+            else current.add(i);
+            storageSet(STORAGE_KEYS.juz, JSON.stringify([...current]));
+            renderJuz();
+            if (current.size === 30) {
+              showMessage("أتممت الأجزاء الثلاثين! يمكنك الآن الضغط على «أتممتُ ختمة لها» لتسجيل الختمة.");
+            }
+          });
+
+          fragment.appendChild(btn);
+        }
+
+        juzGrid.replaceChildren(fragment);
+      }
+
+      if (completeBtn) {
+        completeBtn.onclick = () => {
+          const nextCount = readKhatmah() + 1;
+          storageSet(STORAGE_KEYS.khatmah, String(nextCount));
+          storageSet(STORAGE_KEYS.juz, "[]");
+          renderJuz();
+          showMessage(`تم تسجيل ختمة جديدة مهداة عن روح المرحومة بإذن الله رحمة بنت سعيد مبارك المسلمية (إعداد وإهداء: جمعه البلوشي) (الإجمالي: ${nextCount})، تقبّل الله منك.`);
+        };
+      }
+
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          storageSet(STORAGE_KEYS.juz, "[]");
+          renderJuz();
+          showMessage("تم تصفير الأجزاء المحددة.");
+        };
+      }
+
+      renderJuz();
+    }
+
+    function initSurahSelect() {
+      SURAHS.forEach((name, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx + 1);
+        opt.textContent = `${idx + 1}. سورة ${name}`;
+        surahSelect.appendChild(opt);
+      });
+      surahSelect.value = String(currentSurah);
+
+      surahSelect.addEventListener("change", () => loadSurah(parseInt(surahSelect.value, 10), 1));
+      document.getElementById("prevSurahBtn").addEventListener("click", () => {
+        if (currentSurah > 1) loadSurah(currentSurah - 1, 1);
+      });
+      document.getElementById("nextSurahBtn").addEventListener("click", () => {
+        if (currentSurah < 114) loadSurah(currentSurah + 1, 1);
+      });
+    }
+
+    async function loadSurah(surahNumber, targetAyahNumber = null) {
+      stopAudio();
+      currentSurah = surahNumber;
+      surahSelect.value = String(surahNumber);
+      surahTitle.textContent = "سورة " + SURAHS[surahNumber - 1];
+      mushafContent.textContent = "جاري تحميل السورة...";
+
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/ar.alafasy`);
+        const data = await res.json();
+        if (!data || data.code !== 200 || !data.data?.ayahs) {
+          throw new Error("تعذر قراءة بيانات السورة");
+        }
+        currentAyahs = data.data.ayahs;
+        mushafContent.innerHTML = currentAyahs
+          .map((ayah, idx) => {
+            const safeText = ayah.text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return `<span class="ayah" data-idx="${idx}">${safeText}<span class="ayah-num">﴿${ayah.numberInSurah}﴾</span></span>`;
+          })
+          .join(" ");
+
+        mushafContent.querySelectorAll(".ayah").forEach((el) => {
+          el.addEventListener("click", () => {
+            isPlayingSurah = false;
+            playAyah(parseInt(el.dataset.idx, 10));
+          });
+        });
+
+        highlightBookmarkedAyah();
+        saveBookmark(surahNumber, targetAyahNumber || 1);
+        if (targetAyahNumber) {
+          scrollToAyah(targetAyahNumber);
+        }
+      } catch (err) {
+        mushafContent.textContent = "تعذر تحميل السورة حاليًا. يرجى التحقق من الاتصال بالإنترنت.";
+      }
+    }
+
+    function playAyah(index) {
+      if (!currentAyahs[index]) return;
+      activeAyahIndex = index;
+      mushafContent.querySelectorAll(".ayah").forEach((el, i) => {
+        el.classList.toggle("playing", i === index);
+      });
+      const ayah = currentAyahs[index];
+      saveBookmark(currentSurah, ayah.numberInSurah);
+
+      audioEl.src = ayah.audio;
+      audioEl.playbackRate = parseFloat(document.getElementById("speedSelect").value || "1");
+      audioStatus.textContent = `جاري الاستماع إلى الآية ${ayah.numberInSurah} (تم حفظ الموضع)`;
+      audioEl.play().catch(() => {
+        audioStatus.textContent = "تعذر تشغيل الصوت تلقائيًا.";
+      });
+    }
+
+    function stopAudio() {
+      isPlayingSurah = false;
+      activeAyahIndex = -1;
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      audioStatus.textContent = "";
+      mushafContent.querySelectorAll(".ayah").forEach((el) => el.classList.remove("playing"));
+    }
+
+    audioEl.addEventListener("ended", () => {
+      if (document.getElementById("repeatAyahChk").checked && activeAyahIndex >= 0) {
+        playAyah(activeAyahIndex);
+        return;
+      }
+      if (isPlayingSurah && activeAyahIndex + 1 < currentAyahs.length) {
+        playAyah(activeAyahIndex + 1);
+      } else {
+        stopAudio();
+      }
+    });
+
+    function setupAdhkarSection({ items, storageKey, listId, bannerId, resetBtnId }) {
+      const listEl = document.getElementById(listId);
+      const bannerEl = document.getElementById(bannerId);
+      const resetBtn = document.getElementById(resetBtnId);
+      if (!listEl || !bannerEl || !resetBtn) return;
+
+      let saved = {};
+      try {
+        saved = JSON.parse(storageGet(storageKey, "{}"));
+      } catch (_) {
+        saved = {};
+      }
+
+      function render() {
+        listEl.innerHTML = "";
+        let allDone = true;
+
+        items.forEach((item) => {
+          const remaining = saved[item.id] !== undefined ? saved[item.id] : item.count;
+          const done = remaining <= 0;
+          if (!done) allDone = false;
+
+          const card = document.createElement("div");
+          card.className = "adhkar-card" + (done ? " completed" : "");
+          card.innerHTML = `
+            <div class="adhkar-text">${item.text}</div>
+            <div class="adhkar-meta">
+              <span>التكرار المطلوب: ${item.count}</span>
+              <span class="badge">${done ? "تم ✓" : `المتبقي: ${remaining}`}</span>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            const cur = saved[item.id] !== undefined ? saved[item.id] : item.count;
+            if (cur > 0) {
+              saved[item.id] = cur - 1;
+              storageSet(storageKey, JSON.stringify(saved));
+              render();
+            }
+          });
+          listEl.appendChild(card);
+        });
+
+        bannerEl.classList.toggle("hidden", !allDone);
+      }
+
+      render();
+
+      resetBtn.addEventListener("click", () => {
+        storageSet(storageKey, "{}");
+        Object.keys(saved).forEach((k) => delete saved[k]);
+        render();
+      });
+    }
+
+    document.getElementById("resumeBookmarkBtn").addEventListener("click", () => {
+      const bm = readBookmark();
+      if (!bm) return;
+      if (bm.surah === currentSurah && currentAyahs.length) {
+        scrollToAyah(bm.ayah);
+      } else {
+        loadSurah(bm.surah, bm.ayah);
+      }
+    });
+
+    document.getElementById("clearBookmarkBtn").addEventListener("click", () => {
+      storageRemove(STORAGE_KEYS.bookmark);
+      renderBookmarkBar();
+      highlightBookmarkedAyah();
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      document.body.dataset.theme = e.target.value;
+      storageSet(STORAGE_KEYS.theme, e.target.value);
+    });
+
+    document.getElementById("fontInc").addEventListener("click", () => {
+      const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--font-size"), 10) || 28;
+      const next = Math.min(48, cur + 2);
+      document.documentElement.style.setProperty("--font-size", next + "px");
+      storageSet(STORAGE_KEYS.fontSize, String(next));
+    });
+
+    document.getElementById("fontDec").addEventListener("click", () => {
+      const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--font-size"), 10) || 28;
+      const next = Math.max(18, cur - 2);
+      document.documentElement.style.setProperty("--font-size", next + "px");
+      storageSet(STORAGE_KEYS.fontSize, String(next));
+    });
+
+    document.getElementById("playSurahBtn").addEventListener("click", () => {
+      if (!currentAyahs.length) return;
+      isPlayingSurah = true;
+      playAyah(Math.max(0, activeAyahIndex));
+    });
+
+    document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
+
+    document.getElementById("speedSelect").addEventListener("change", () => {
+      audioEl.playbackRate = parseFloat(document.getElementById("speedSelect").value || "1");
+    });
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const text = `المصحف الشريف — صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية (إعداد وإهداء: جمعه البلوشي)\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.getElementById("savePhoneBtn").addEventListener("click", async () => {
+      const guideBox = document.getElementById("installGuideBox");
+      const statusText = document.getElementById("installStatusText");
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          statusText.textContent = "تمت إضافة المصحف إلى شاشة الجوال بنجاح.";
+          guideBox.classList.remove("hidden");
+          return;
+        }
+      }
+
+      if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+        statusText.textContent = "المصحف محفوظ بالفعل على شاشة الجوال.";
+      } else {
+        statusText.textContent = "لتسهيل القراءة اليومية، أضف المصحف إلى الشاشة الرئيسية بالخطوات التالية:";
+      }
+      guideBox.classList.remove("hidden");
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const feedback = document.getElementById("copyFeedback");
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        feedback.textContent = "تم نسخ الرابط ✓";
+      } catch (_) {
+        feedback.textContent = "انسخ الرابط من شريط العنوان";
+      }
+    });
+
+    document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "المصحف الشريف — رحمة بنت سعيد مبارك المسلمية",
+            text: "صدقة جارية عن روح المرحومة بإذن الله: رحمة بنت سعيد مبارك المسلمية — إعداد وإهداء: جمعه البلوشي",
+            url: window.location.href
+          });
+        } catch (_) {}
+      } else {
+        window.open(window.location.href, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    document.getElementById("closeInstallGuideBtn").addEventListener("click", () => {
+      document.getElementById("installGuideBox").classList.add("hidden");
+    });
+
+    initPwaHelpers();
+    initThemeAndFont();
+    initTabs();
+    initJuz();
+    initSurahSelect();
+    setupAdhkarSection({
+      items: ADHKAR_MORNING,
+      storageKey: STORAGE_KEYS.adhkarMorning,
+      listId: "adhkarList",
+      bannerId: "adhkarDoneBanner",
+      resetBtnId: "resetAdhkarBtn"
+    });
+    setupAdhkarSection({
+      items: ADHKAR_EVENING,
+      storageKey: STORAGE_KEYS.adhkarEvening,
+      listId: "eveningAdhkarList",
+      bannerId: "eveningAdhkarDoneBanner",
+      resetBtnId: "resetEveningAdhkarBtn"
+    });
+    renderBookmarkBar();
+  </script>
+</body>
+</html>
